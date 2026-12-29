@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* ================================================================== */
+/* Tokens                                                             */
+/* Day (default) is declared in @theme. Night overrides the same      */
+/* variables on html[data-theme="night"], so every Tailwind utility   */
+/* (bg-paper, text-ink, border-line/60…) flips with no extra classes. */
+/* "cream" means the inverse of ink: the raised surface / text on ink.*/
+/* ================================================================== */
+@theme {
+  /* Day — sandstone & ivory, aged brass, muted saffron, charcoal ink */
+  --color-paper: #f3ecdf;
+  --color-paper-2: #e9ddc8;
+  --color-stone: #d6c5a6;
+  --color-line: #d2c1a3;
+  --color-cream: #fbf6ec;
+  --color-ink: #1f1b17;
+  --color-ink-soft: #554a3e;
+  --color-ink-faint: #6b5f50;
+  --color-accent: #8a5a16; /* aged brass — 5.0:1 on paper */
+  --color-accent-deep: #6c440e;
+  --color-accent-soft: #f0ddb5;
+  --color-saffron: #d9902b; /* decorative only, never text */
+  --color-leaf: #4f5a2a;
+  --color-leaf-soft: #dee0c2;
+  --color-chili: #9e2f1c;
+  --color-chili-soft: #f3d3c6;
+  --color-scrim: #1e1710;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-calm: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-card: 0 1px 0 rgb(40 25 10 / 0.04), 0 12px 30px -18px rgb(70 40 10 / 0.35);
+  --shadow-lift: 0 2px 0 rgb(40 25 10 / 0.03), 0 30px 54px -26px rgb(70 40 10 / 0.5);
+  --shadow-drawer: -30px 0 80px -30px rgb(30 18 8 / 0.45);
+
+  --animate-slow-spin: slow-spin 90s linear infinite;
+}
+
+:root {
+  color-scheme: light;
+  /* Glass */
+  --glass-bg: rgb(255 250 240 / 0.5);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-rim: rgb(255 255 255 / 0.9);
+  --glass-spot: rgb(255 255 255 / 0.65);
+  --glass-sheen: rgb(255 255 255 / 0.6);
+  --glass-shadow: 0 1px 1px rgb(60 35 10 / 0.08), 0 8px 22px -14px rgb(60 35 10 / 0.45);
+  --glass-accent-border: rgb(255 240 210 / 0.35);
+  /* Dish-art backdrop (the food itself keeps fixed colours for clarity) */
+  --art-bg-1: #e8dcc4;
+  --art-bg-2: #d3bf9a;
+  --art-cloth: #f5ecdb;
+  --art-cloth-line: #dccbad;
+  /* Hero ambient light: afternoon sun */
+  --ambient-1: rgb(255 214 150 / 0.55);
+  --ambient-2: rgb(217 144 43 / 0.18);
+  --vignette: rgb(60 35 10 / 0);
+  --grain-opacity: 0.22;
+  --grain-blend: multiply;
+}
+
+html[data-theme="night"] {
+  color-scheme: dark;
+  /* Night — obsidian & espresso, ghee-gold & copper, soft cream ink */
+  --color-paper: #14110e;
+  --color-paper-2: #1c1813;
+  --color-stone: #3a3128;
+  --color-line: #3a3027;
+  --color-cream: #221c16;
+  --color-ink: #f1e6d3;
+  --color-ink-soft: #cdbfa8;
+  --color-ink-faint: #a8977e;
+  --color-accent: #e0b05a; /* ghee gold — dark ink sits on it (8.5:1) */
+  --color-accent-deep: #c8913a;
+  --color-accent-soft: #3a2c17;
+  --color-saffron: #e08a3a;
+  --color-leaf: #b9c27a;
+  --color-leaf-soft: #2a2e1a;
+  --color-chili: #f08a6a;
+  --color-chili-soft: #3a1e16;
+  --color-scrim: #000000;
+
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.3), 0 14px 34px -18px rgb(0 0 0 / 0.8);
+  --shadow-lift: 0 2px 0 rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.9);
+  --shadow-drawer: -30px 0 80px -20px rgb(0 0 0 / 0.8);
+
+  --glass-bg: rgb(42 33 24 / 0.5);
+  --glass-border: rgb(255 228 180 / 0.14);
+  --glass-rim: rgb(255 236 200 / 0.2);
+  --glass-spot: rgb(255 214 140 / 0.22);
+  --glass-sheen: rgb(255 226 170 / 0.24);
+  --glass-shadow: 0 1px 1px rgb(0 0 0 / 0.4), 0 10px 26px -14px rgb(0 0 0 / 0.9);
+  --glass-accent-border: rgb(255 240 200 / 0.45);
+
+  --art-bg-1: #2c241c;
+  --art-bg-2: #17120e;
+  --art-cloth: #3a3026;
+  --art-cloth-line: #4a3e31;
+
+  /* Night ambient: a diya glow and a soft vignette — behind the dish, never over it */
+  --ambient-1: rgb(255 170 70 / 0.32);
+  --ambient-2: rgb(224 138 58 / 0.16);
+  --vignette: rgb(0 0 0 / 0.55);
+  --grain-opacity: 0.3;
+  --grain-blend: soft-light;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 96px;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100dvh;
+    background: var(--color-paper);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: var(--grain-blend);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Day ⇄ Night transitions                                            */
+/* ------------------------------------------------------------------ */
+
+/* View Transitions path: the new theme is revealed by an iris clip-path
+   animated from JS (see lib/theme.tsx). Disable the default crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Fallback path (no View Transitions): see ThemeProvider — a single
+   opacity-only cover hides the swap. We deliberately do NOT transition
+   colours on every element: with thousands of SVG nodes in the dish art
+   that cost a ~1.6 s long task in testing. */
+
+/* Custom cursor: hide the native one only inside opted-in zones. */
+.has-custom-cursor [data-cursor-zone],
+.has-custom-cursor [data-cursor-zone] * {
+  cursor: none;
+}
+.has-custom-cursor [data-cursor-zone] :is(input, textarea, select, [data-cursor="hide"], [data-cursor="hide"] *) {
+  cursor: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                         */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .tnum { font-variant-numeric: tabular-nums lining-nums; }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-faint;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* -------- Glass -------------------------------------------------- */
+  /* Frosted surface + inner specular rim. Two pseudo layers, both
+     clipped by overflow:hidden so nothing bleeds past the radius:
+       ::before  pointer-tracked specular spot (--mx / --my set in JS)
+       ::after   a single diagonal sheen sweep on hover                */
+  .glass,
+  .btn-quiet,
+  .glass-accent,
+  .btn-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+  }
+  .glass,
+  .btn-quiet {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 0 0 var(--glass-rim), var(--glass-shadow);
+  }
+  /* Accent glass: mostly-opaque brass/gold so text always has a solid
+     backing. Text uses --color-cream: ivory by day, dark ink by night. */
+  .glass-accent,
+  .btn-primary {
+    background: color-mix(in oklab, var(--color-accent) 92%, transparent);
+    border: 1px solid var(--glass-accent-border);
+    color: var(--color-cream);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 0 rgb(0 0 0 / 0.12), var(--glass-shadow);
+  }
+  :is(.glass, .btn-quiet, .glass-accent, .btn-primary)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(130px circle at var(--mx, 50%) var(--my, -20%), var(--glass-spot), transparent 70%);
+    opacity: 0;
+    transition: opacity 450ms var(--ease-out-soft);
+  }
+  :is(.glass, .btn-quiet, .glass-accent, .btn-primary)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 32%, var(--glass-sheen) 50%, transparent 68%);
+    transform: translateX(-115%);
+  }
+  :is(.glass-accent, .btn-primary)::after {
+    background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / 0.35) 50%, transparent 68%);
+  }
+  @media (hover: hover) {
+    :is(.glass, .btn-quiet, .glass-accent, .btn-primary):not(:disabled):hover::before { opacity: 1; }
+    :is(.glass, .btn-quiet, .glass-accent, .btn-primary):not(:disabled):hover::after {
+      transform: translateX(115%);
+      transition: transform 950ms var(--ease-out-soft);
+    }
+  }
+
+  /* -------- Buttons ------------------------------------------------ */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold tracking-[0.01em] whitespace-nowrap select-none;
+    transition: background-color 300ms var(--ease-out-soft), color 300ms var(--ease-out-soft),
+      box-shadow 300ms var(--ease-out-soft), transform 300ms var(--ease-out-soft), border-color 300ms;
+  }
+  .btn:disabled { @apply cursor-not-allowed opacity-45; }
+  .btn-primary:not(:disabled):hover {
+    background: color-mix(in oklab, var(--color-accent-deep) 94%, transparent);
+  }
+  .btn-ink { @apply bg-ink text-cream; }
+  .btn-ink:not(:disabled):hover { @apply bg-ink-soft; }
+  .btn-quiet:not(:disabled):hover { border-color: color-mix(in oklab, var(--color-ink) 30%, transparent); }
+  .btn-sm { @apply px-3.5 py-2 text-[13px]; }
+  .icon-btn {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-ink/[0.07];
+  }
+
+  .chip {
+    @apply relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-ink-soft whitespace-nowrap transition-colors duration-300;
+  }
+  .chip:hover { @apply text-ink; }
+
+  .field-label { @apply mb-1.5 block text-[13px] font-medium text-ink-soft; }
+  .field {
+    @apply w-full rounded-xl border border-line bg-cream/80 px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-faint/70;
+    transition: border-color 200ms, box-shadow 200ms, background-color 200ms;
+  }
+  .field:hover { @apply border-ink/35; }
+  .field:focus-visible {
+    outline: none;
+    @apply border-accent bg-cream;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent);
+  }
+  .field[aria-invalid="true"] { @apply border-chili; }
+
+  .card { @apply rounded-[22px] border border-line/70 bg-cream/70; }
+
+  .ink-link { @apply relative inline-block py-1; }
+  .ink-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 500ms var(--ease-out-soft);
+  }
+  .ink-link:hover::after,
+  .ink-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Loops & ambient motion (transform / opacity only)                  */
+/* ------------------------------------------------------------------ */
+@keyframes slow-spin { to { transform: rotate(360deg); } }
+
+@keyframes steam-rise {
+  0% { transform: translate3d(0, 12%, 0) scaleX(0.85); opacity: 0; }
+  25% { opacity: var(--steam-peak, 0.55); }
+  100% { transform: translate3d(var(--drift, 6%), -70%, 0) scaleX(1.3); opacity: 0; }
+}
+@keyframes ember-flicker {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  35% { opacity: 0.95; transform: scale(1.05); }
+  60% { opacity: 0.7; transform: scale(0.98); }
+  80% { opacity: 0.88; }
+}
+@keyframes sheen-pass {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-14deg); }
+  55%, 100% { transform: translate3d(260%, 0, 0) skewX(-14deg); }
+}
+@keyframes ring-fill {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ambient-steam > span {
+  position: absolute;
+  bottom: 30%;
+  width: 22%;
+  height: 55%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0));
+  filter: blur(6px);
+  animation: steam-rise var(--dur, 5.5s) var(--ease-in-out-calm) infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+.ambient-ember {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 58%, rgb(255 150 40 / 0.55), rgb(255 90 20 / 0.15) 35%, transparent 60%);
+  mix-blend-mode: screen;
+  animation: ember-flicker 2.8s ease-in-out infinite;
+}
+.ambient-sheen {
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 236 190 / 0.45), transparent);
+  mix-blend-mode: soft-light;
+  animation: sheen-pass 4.5s var(--ease-in-out-calm) infinite;
+}
+/* Hover-only ambient (menu cards): idle until the card is hovered. */
+.ambient-on-hover .ambient-layer { opacity: 0; transition: opacity 500ms var(--ease-out-soft); }
+.ambient-on-hover .ambient-layer * { animation-play-state: paused; }
+@media (hover: hover) {
+  .group:hover .ambient-on-hover .ambient-layer { opacity: 1; }
+  .group:hover .ambient-on-hover .ambient-layer * { animation-play-state: running; }
+}
+/* Offscreen slots pause their loops. */
+[data-inview="false"] .ambient-layer,
+[data-inview="false"] .ambient-layer * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ambient-layer { display: none; }
+}

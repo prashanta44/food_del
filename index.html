@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F3ECDF" />
+    <script>
+      /* Apply the saved Day/Night theme before first paint (no flash). */
+      (function () {
+        var t = "day";
+        try { t = localStorage.getItem("saanjh/theme") === "night" ? "night" : "day"; } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t === "night" ? "dark" : "light";
+      })();
+    </script>
+    <meta name="description" content="Saanjh — a tandoor &amp; dum kitchen in Bandra, delivered warm. Demo ordering prototype." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Saanjh — Tandoor &amp; dum, delivered warm</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
